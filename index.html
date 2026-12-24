@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4a0712">
+<title>Our Christmas Memories</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+:root{
+  --wine:#4a0712;
+  --wine2:#260309;
+  --red:#7d1823;
+  --cream:#f8eedb;
+  --gold:#d7b77a;
+  --ink:#5b1b20;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--cream);
+  background:#260309;
+  font-family:'Cormorant Garamond',serif;
+  overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+
+/* PASSWORD SCREEN — the memories stay hidden until the correct password */
+#lockScreen{
+  position:fixed; inset:0; z-index:10000;
+  display:flex; align-items:center; justify-content:center;
+  padding:22px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(125,24,35,.35),transparent 55%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 7px),
+    #eadfce;
+  color:var(--wine);
+  transition:opacity .8s ease,visibility .8s ease;
+}
+#lockScreen.unlocked{opacity:0;visibility:hidden;pointer-events:none}
+.lock-card{
+  position:relative; z-index:2;
+  width:min(100%,390px);
+  min-height:590px;
+  padding:28px 24px 24px;
+  text-align:center;
+  border:1px solid rgba(111,54,42,.24);
+  border-radius:22px;
+  background:
+    radial-gradient(rgba(120,75,49,.08) .7px,transparent .7px) 0 0/5px 5px,
+    linear-gradient(135deg,#f8f0e4,#e9dcc9);
+  box-shadow:0 20px 60px rgba(38,3,9,.23),inset 0 0 0 7px rgba(255,255,255,.27);
+}
+.lock-banner{
+  width:100%; height:72px;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:0 auto 20px;
+  color:#fff2dc;background:#650d18;
+  border-radius:15px;
+  box-shadow:0 7px 14px #4a071233;
+  font-family:'Great Vibes',cursive;font-size:32px;
+}
+.lock-banner span{font-size:30px}
+.lock-title{font-family:'Great Vibes',cursive;font-size:34px;margin:8px 0 2px;color:#6c1c24}
+.lock-sub{font-family:'Cairo',sans-serif;font-size:9px;letter-spacing:2px;color:#8c5a4b;margin:10px 0 12px;font-weight:700}
+#passwordInput{
+  display:block;width:78%;height:43px;margin:0 auto 12px;
+  border:1px solid #d7c3a4;border-radius:24px;
+  background:#fffaf0;color:#5a1720;text-align:center;
+  letter-spacing:5px;font-size:19px;outline:none;
+  box-shadow:inset 0 2px 5px #5a172012;
+}
+#passwordInput:focus{border-color:#8a3540;box-shadow:0 0 0 3px #8a354022}
+.unlock-btn{
+  min-width:125px;padding:10px 25px;border:0;border-radius:24px;
+  background:#650d18;color:#f8ead4;letter-spacing:2px;font-size:10px;
+  box-shadow:0 5px 12px #4a071233;transition:.25s;
+}
+.unlock-btn:hover{transform:translateY(-2px);background:#861d2b}
+#passwordError{height:20px;margin:9px 0 0;color:#a32735;font:11px 'Cairo',sans-serif}
+.lock-tree{font-size:112px;line-height:1.1;margin-top:3px;filter:drop-shadow(0 8px 7px #38100c25);animation:treeGlow 2.8s infinite alternate}
+.lock-footer{font:9px 'Cairo',sans-serif;color:#946d5a;letter-spacing:1px;margin-top:4px}
+@keyframes treeGlow{from{filter:drop-shadow(0 0 3px #b58a4c)}to{filter:drop-shadow(0 0 18px #d6b45e)}}
+
+/* MAIN WEBSITE */
+#mainSite{display:none;min-height:100vh;background:
+  radial-gradient(ellipse at top,rgba(125,24,35,.28),transparent 50%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 5px),
+  linear-gradient(145deg,#35050c,#210207 65%,#3a0710)}
+#mainSite.visible{display:block;animation:siteAppear 1s ease both}
+@keyframes siteAppear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.snow{position:fixed;top:-20px;z-index:20;color:#fff8e9;pointer-events:none;text-shadow:0 0 5px white;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+.twinkle{position:fixed;z-index:1;pointer-events:none;color:#f3d58c;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
+.page-wrap{width:min(100%,620px);margin:auto;padding:28px 18px 65px;position:relative;z-index:2}
+.section{margin:0 auto 38px;text-align:center}
+.script{font-family:'Great Vibes',cursive}
+.small-cap{font-size:10px;letter-spacing:3px;color:#d7b77a}
+.intro-card{
+  padding:25px 23px 27px;margin:0 auto 35px;max-width:480px;
+  background:#f5ead8;color:#61202a;
+  border:7px double #d4b889;outline:1px solid #f5ead8;outline-offset:4px;
+  box-shadow:0 12px 30px #0005;
+  position:relative;
+}
+.intro-card:before,.intro-card:after{content:"❧";position:absolute;color:#9c2834;font-size:30px}
+.intro-card:before{top:3px;left:12px}.intro-card:after{bottom:0;right:12px;transform:rotate(180deg)}
+.intro-card h1{font-size:34px;font-weight:500;margin:4px 0 12px}
+.intro-card p{font-size:16px;line-height:1.7;margin:7px 0}
+.intro-card .signature{font-size:25px;margin-top:13px}
+.music-section{padding:12px 0 5px}
+.music-title{font-size:28px;font-weight:400;margin:0 0 20px}
+.record{
+  width:205px;height:205px;margin:0 auto 12px;border-radius:50%;
+  display:grid;place-items:center;position:relative;
+  background:repeating-radial-gradient(circle,#5b090f 0 3px,#841923 4px 6px,#3b050a 7px 9px);
+  box-shadow:0 10px 25px #0008,inset 0 0 0 5px #8e3a3a,inset 0 0 0 8px #3b080d;
+  animation:spin 5s linear infinite;animation-play-state:paused;
+}
+.record.playing{animation-play-state:running}
+.record:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#d5b77b}
+.record-label{
+  width:75px;height:75px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,#f5dfb5,#b88a4c);color:#67121c;
+  font:14px 'Great Vibes',cursive;line-height:1.1;
+  border:3px double #6e1b22;text-align:center;padding:8px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.music-btn{
+  border:1px solid #d5b77b;background:transparent;color:#f3dfbd;
+  border-radius:25px;padding:9px 22px;font-size:12px;letter-spacing:1px;
+}
+.music-btn:hover{background:#6a101b}
+.music-note{font-size:13px;color:#d8b77a;margin-top:9px}
+.month-heading{font-size:27px;font-weight:400;margin:10px 0 22px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 18px}
+.month-card{min-width:0;text-align:center;animation:rise .8s both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.photo-frame{
+  width:100%;aspect-ratio:3/4;padding:9px;
+  background:#f4e5c8;border:1px solid #d6b77d;
+  box-shadow:0 7px 16px #0007;
+  position:relative;transform:rotate(var(--tilt));
+}
+.photo-frame:before{content:"";position:absolute;inset:4px;border:1px solid #b18b58;pointer-events:none}
+.photo-frame img{width:100%;height:100%;display:block;object-fit:cover;background:#d6c6ad;filter:saturate(.86)}
+.month-name{font:italic 20px 'Great Vibes',cursive;color:#f2dcb5;margin:10px 0 0}
+.month-card:nth-child(odd){--tilt:-1.5deg}.month-card:nth-child(even){--tilt:1.5deg}
+.secret-section{padding:24px 0 10px;margin-top:25px}
+.secret-title{font-size:27px;margin:0 0 17px}
+.gift-button{border:0;background:transparent;color:inherit;padding:0;display:block;margin:auto}
+.gift{font-size:100px;line-height:1.2;filter:drop-shadow(0 10px 8px #0007);transition:transform .4s}
+.gift-button:hover .gift{transform:translateY(-8px) rotate(-5deg) scale(1.05)}
+.tap{font:9px 'Cairo',sans-serif;letter-spacing:3px;color:#d7b77a;margin-top:5px}
+.secret-message{
+  display:none;max-width:430px;margin:22px auto 0;padding:28px 23px 25px;
+  color:#67202a;background:#f5ead8;border:7px double #d4b889;
+  box-shadow:0 10px 25px #0007;position:relative;
+}
+.secret-message.open{display:block;animation:openMessage .8s ease both}
+@keyframes openMessage{from{opacity:0;transform:scale(.85) translateY(15px)}to{opacity:1;transform:none}}
+.secret-message:before{content:"♥";position:absolute;top:-21px;left:calc(50% - 20px);font-size:32px;color:#8d1825;text-shadow:0 2px #f3d9b5}
+.secret-message p{font-size:17px;line-height:1.8;margin:8px 0}
+.secret-message .sign{font:25px 'Great Vibes',cursive;margin-top:13px}
+.footer{text-align:center;color:#c7a16c;font:10px 'Cairo',sans-serif;letter-spacing:2px;margin-top:40px}
+@media(max-width:390px){
+  .lock-card{min-height:560px;padding:22px 17px}
+  .lock-tree{font-size:95px}
+  .page-wrap{padding-left:14px;padding-right:14px}
+  .gallery{gap:20px 13px}
+  .record{width:180px;height:180px}
+  .intro-card h1{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+<!-- شاشة كلمة المرور: لا تظهر أي صفحة من الموقع قبل إدخال كلمة المرور الصحيحة -->
+<section id="lockScreen" aria-label="Password screen">
+  <div class="lock-card">
+    <div class="lock-banner"><span>🧸</span> New Year <span>✨</span></div>
+    <div class="lock-title">Happy New Year</div>
+    <div class="lock-sub">TYPE THE PASSWORD TO OPEN IT</div>
+    <form id="unlockForm">
+      <input id="passwordInput" type="password"  autocomplete="off"
+             placeholder="password" aria-label="Password" required>
+      <button class="unlock-btn" type="submit">UNLOCK</button>
+      <p id="passwordError" role="alert"></p>
+    </form>
+    <div class="lock-tree" aria-hidden="true">🎄</div>
+    <div class="lock-footer">A LITTLE SURPRISE JUST FOR YOU ♡</div>
+  </div>
+</section>
+
+<!-- كل محتوى الموقع مخفي حتى نجاح كلمة المرور -->
+<main id="mainSite">
+  <div id="snowLayer" aria-hidden="true"></div>
+  <div class="page-wrap">
+
+    <!-- 1. رسالة Happy New Year -->
+    <section class="section intro-card">
+      <div style="font-size:27px">🎀</div>
+      <h1 class="script">Happy New Year</h1>
+      <p>I want you to know that you're not just my friend you're my sister and one of the closest people to my heart No matter what happens you'll always have a special place in my life No matter how many people I meet I'll never find someone like you I'm so lucky to have you in my life I hope 2027 brings us more beautiful memories and keeps us together for many years I love you so much Memo 🫂💋❣️.</p>
+       ♡
+      <div class="signature script"></div>
+      <div style="font-size:24px;margin-top:8px">🌹</div>
+    </section>
+
+    <!-- 2. مشغل الأغنية -->
+    <section class="section music-section">
+      <h2 class="music-title script">Play our song</h2>
+      <div class="record" id="record" aria-label="Music record">
+        <div class="record-label">Christmas<br>♪</div>
+      </div>
+      <audio id="bgMusic" loop preload="metadata">
+        <source src="song.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+      </audio>
+      <button class="music-btn" id="musicToggle" type="button">▶ Play our song</button>
+      <div class="music-note" id="musicStatus">♪ A song for us ♪</div>
+    </section>
+
+    <!-- 3. ألبوم الذكريات بالترتيب من January إلى December -->
+    <section class="section">
+      <div class="small-cap">OUR YEAR TOGETHER</div>
+      <h2 class="month-heading script">Our Memories</h2>
+      <div class="gallery" id="gallery">
+        <article class="month-card"><div class="photo-frame"><img src="photos/1.jpeg" alt="January memory" loading="lazy"></div><div class="month-name">January</div></article>
+        <article class="month-card"><div class="photo-frame"><img src="photos/2.jpeg" alt="February memory" loading="lazy"></div><div class="month-name">February</div></article>
+        <article class="month-card"><div class="photo-frame"><img src="photos/3.jpeg" alt="March memory" loading="lazy"></div><div class="month-name">March</div></article>
+        <article class="month-card"><div class="photo-frame"><img src="photos/4.jpeg" alt="April memory" loading="lazy"></div><div class="month-name">April</div></article>
+        <article class="month-card"><div class="photo-frame"><img src="photos/5.jpeg" alt="May memory" loading="lazy"></div><div class="month-name">May</div></article>
+        <article class="month-card"><div class="photo-frame"><img src="photos/6.jpeg" alt="June memory" loading="lazy"></div><div class="month-name">June</div></article>
+        <article class="month-card"><div class="photo-frame"><img src="photos/7.jpeg" alt="July memory" loading="lazy"></div><div class="month-name">July</div></article>
+        <article class="month-card"><div class="photo-frame"><img src="photos/8.jpeg" alt="August memory" loading="lazy"></div><div class="month-name">August</div></article>
+        <article class="month-card"><div class="photo-frame"><img src="photos/9.jpeg" alt="September memory" loading="lazy"></div><div class="month-name">September</div></article>
+        <article class="month-card"><div class="photo-frame"><img src="photos/10.jpeg" alt="October memory" loading="lazy"></div><div class="month-name">October</div></article>
+        <article class="month-card"><div class="photo-frame"><img src="photos/11.jpeg" alt="November memory" loading="lazy"></div><div class="month-name">November</div></article>
+        <article class="month-card"><div class="photo-frame"><img src="photos/12.jpeg" alt="December memory" loading="lazy"></div><div class="month-name">December</div></article>
+      </div>
+    </section>
+
+    <!-- 4. الهدية والرسالة السرية -->
+    <section class="section secret-section">
+      <h2 class="secret-title script">My secret message</h2>
+      <button class="gift-button" id="giftButton" type="button" aria-expanded="false" aria-controls="secretMessage">
+        <div class="gift" aria-hidden="true">🎁</div>
+        <div class="tap">TAP TO OPEN</div>
+      </button>
+      <div class="secret-message" id="secretMessage">
+        <p>My love,</p>
+        <p>You're not just a friend, you're a part of my life that I never want to lose. I'm grateful for every moment with you, and no matter where life takes us, you'll always be someone special to me."🫂❣️.</p>
+        <div class="sign"> ♡</div>
+        <div style="font-size:25px;margin-top:8px">⭐ 🎄</div>
+      </div>
+    </section>
+
+    <footer class="footer">MADE WITH LOVE ♡ OUR CHRISTMAS MEMORIES</footer>
+  </div>
+</main>
+
+<script>
+/* غيّري كلمة المرور من هنا فقط */
+const CORRECT_PASSWORD = "Memo";
+
+const lockScreen = document.getElementById("lockScreen");
+const mainSite = document.getElementById("mainSite");
+const passwordInput = document.getElementById("passwordInput");
+const passwordError = document.getElementById("passwordError");
+
+document.getElementById("unlockForm").addEventListener("submit", function(event){
+  event.preventDefault();
+
+  if(passwordInput.value.trim() === CORRECT_PASSWORD){
+    passwordError.textContent = "";
+    mainSite.classList.add("visible");
+    lockScreen.classList.add("unlocked");
+    document.body.style.overflowY = "auto";
+    createSnow();
+    createTwinkles();
+  }else{
+    passwordError.textContent = "Wrong password. Try again ♡";
+    passwordInput.value = "";
+    passwordInput.focus();
+    const card = document.querySelector(".lock-card");
+    card.animate(
+      [{transform:"translateX(0)"},{transform:"translateX(-7px)"},{transform:"translateX(7px)"},{transform:"translateX(0)"}],
+      {duration:300}
+    );
+  }
+});
+
+/* تشغيل وإيقاف الأغنية بزر واضح؛ المتصفح لا يسمح بالتشغيل التلقائي قبل تفاعل المستخدم */
+const music = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+const record = document.getElementById("record");
+const musicStatus = document.getElementById("musicStatus");
+
+musicToggle.addEventListener("click", async function(){
+  if(music.paused){
+    try{
+      await music.play();
+      musicToggle.textContent = "❚❚ Pause song";
+      musicStatus.textContent = "♪ Now playing for you ♡";
+      record.classList.add("playing");
+    }catch(error){
+      musicStatus.textContent = "Add your song as song.mp3, then try again.";
+    }
+  }else{
+    music.pause();
+    musicToggle.textContent = "▶ Play our song";
+    musicStatus.textContent = "♪ Song paused";
+    record.classList.remove("playing");
+  }
+});
+
+/* فتح وإغلاق الرسالة السرية */
+const giftButton = document.getElementById("giftButton");
+const secretMessage = document.getElementById("secretMessage");
+giftButton.addEventListener("click", function(){
+  const isOpen = secretMessage.classList.toggle("open");
+  giftButton.setAttribute("aria-expanded", String(isOpen));
+  giftButton.querySelector(".gift").textContent = isOpen ? "💝" : "🎁";
+  giftButton.querySelector(".tap").textContent = isOpen ? "YOUR SURPRISE ♡" : "TAP TO OPEN";
+});
+
+/* تأثير تساقط الثلج */
+function createSnow(){
+  const layer = document.getElementById("snowLayer");
+  if(layer.dataset.created) return;
+  layer.dataset.created = "yes";
+  const symbols = ["❄","❅","❆","✧"];
+  for(let i=0;i<38;i++){
+    const flake = document.createElement("span");
+    flake.className = "snow";
+    flake.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    flake.style.left = Math.random()*100 + "vw";
+    flake.style.fontSize = (8 + Math.random()*13) + "px";
+    flake.style.opacity = (.35 + Math.random()*.65).toFixed(2);
+    flake.style.animationDuration = (7 + Math.random()*12) + "s";
+    flake.style.animationDelay = (-Math.random()*18) + "s";
+    flake.style.setProperty("--drift", (Math.random()*100-50) + "px");
+    layer.appendChild(flake);
+  }
+}
+function createTwinkles(){
+  for(let i=0;i<14;i++){
+    const star = document.createElement("span");
+    star.className = "twinkle";
+    star.textContent = "✦";
+    star.style.left = Math.random()*96 + "vw";
+    star.style.top = Math.random()*95 + "vh";
+    star.style.fontSize = (7 + Math.random()*10) + "px";
+    star.style.animationDelay = Math.random()*2 + "s";
+    document.body.appendChild(star);
+  }
+}
+
+/* عند فتح الموقع نبدأ من أعلى الصفحة */
+document.body.style.overflowY = "hidden";
+</script>
+</body>
+</html>
